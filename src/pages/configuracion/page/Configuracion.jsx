@@ -1,7 +1,11 @@
 import ModoOscuro from "../components/modoOscuro";
 import NotificacionesSettings from "../components/NotificacionesSettings";
+import { useNavigate } from "react-router-dom";
+import PAGES_ROUTES from "../../../routes/routers";
 
 function Configuracion() {
+	const navigate = useNavigate();
+
 	return (
 		<div className="min-h-screen dark:bg-gray-900 py-8 px-4 sm:px-6 lg:px-8">
 			<div className="max-w-4xl mx-auto">
@@ -72,7 +76,10 @@ function Configuracion() {
 							<p className="text-gray-500 dark:text-gray-400 text-sm mb-4">
 								Gestiona la información de tu cuenta
 							</p>
-							<button className="w-full py-2 px-4 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+							<button
+								onClick={() => navigate(PAGES_ROUTES.CONFIGURACION.MI_PERFIL)}
+								className="w-full py-2 px-4 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+							>
 								Administrar
 							</button>
 						</div>

@@ -22,12 +22,34 @@ function PacienteInput({ form, setForm }) {
 		setLoading(true);
 		try {
 			const res = await PacienteService.buscarPorCedulaONombre(texto);
-			const pacientesArray = Array.isArray(res[0]) ? res[0] : res; // aplanar si viene doble array
-			setResultados(pacientesArray);
-			setShowDropdown(pacientesArray.length > 0);
+			const pacientesArray = Array.isArray(res[0]) ? res[0] : res;
+			const cleanArray = pacientesArray.flat(); 
+			setResultados(cleanArray);
+			setShowDropdown(true); 
 		} catch (error) {
 			console.error("Error buscando pacientes:", error);
 			setResultados([]);
+		} finally {
+			setLoading(false);
+		}
+	};
+
+	const handleBuscarExterno = async () => {
+		if (!query.trim()) return;
+
+		setLoading(true);
+		try {
+			const res = await PacienteService.buscarPacientesPorNombreKubapp(query);
+			const pacientesArray = Array.isArray(res[0]) ? res[0] : res;
+			const cleanArray = pacientesArray.flat();
+			setResultados(cleanArray);
+			setShowDropdown(cleanArray.length > 0);
+			if (cleanArray.length === 0) {
+				alert("No se encontró el paciente en servicios externos");
+			}
+		} catch (error) {
+			console.error("Error en búsqueda externa:", error);
+			alert("Error al conectar con servicios externos");
 		} finally {
 			setLoading(false);
 		}
@@ -61,7 +83,7 @@ function PacienteInput({ form, setForm }) {
 	};
 
 	const handleFocus = () => {
-		if (query && resultados.length > 0) {
+		if (query) {
 			setShowDropdown(true);
 		}
 	};
@@ -80,6 +102,16 @@ function PacienteInput({ form, setForm }) {
 	useEffect(() => {
 		return () => clearTimeout(debounceTimeout.current);
 	}, []);
+
+	// Limpiar el componente si el form state se vacía externamente (ej: al enviar)
+	useEffect(() => {
+		if (!form.paciente_id) {
+			setQuery("");
+			setSelectedPaciente(null);
+			setResultados([]);
+			setShowDropdown(false);
+		}
+	}, [form.paciente_id]);
 
 	return (
 		<div className="relative mb-4" ref={containerRef}>
@@ -106,6 +138,7 @@ function PacienteInput({ form, setForm }) {
 
 				{query && !loading && (
 					<button
+						type="button"
 						onClick={clearInput}
 						className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
 					>
@@ -115,26 +148,33 @@ function PacienteInput({ form, setForm }) {
 			</div>
 
 			{/* Dropdown */}
-			{showDropdown && resultados.length > 0 && (
+			{showDropdown && query && (
 				<div className="absolute z-50 w-full mt-1 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg dark:shadow-gray-900 overflow-y-auto max-h-60">
-					{resultados.map((paciente) => (
-						<button
-							key={paciente.id}
-							onClick={() => handleSelect(paciente)}
-							className="w-full px-4 py-2 text-left hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors border-b border-gray-100 dark:border-gray-700 last:border-b-0"
-						>
-							<div className="font-medium text-gray-900 dark:text-white">{paciente.nombre_completo}</div>
-							<div className="text-sm text-gray-500 dark:text-gray-400">{paciente.documento}</div>
-						</button>
-					))}
-				</div>
-			)}
-
-			{/* No results */}
-			{showDropdown && resultados.length === 0 && !loading && query && (
-				<div className="absolute z-50 w-full mt-1 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg dark:shadow-gray-900 p-4 text-center">
-					<div className="text-gray-500 dark:text-gray-400">No se encontraron pacientes</div>
-					<div className="text-sm text-gray-400 dark:text-gray-500 mt-1">Intenta con otros términos</div>
+					{resultados.length > 0 ? (
+						resultados.map((paciente) => (
+							<button
+								key={paciente.id}
+								type="button"
+								onClick={() => handleSelect(paciente)}
+								className="w-full px-4 py-2 text-left hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors border-b border-gray-100 dark:border-gray-700 last:border-b-0"
+							>
+								<div className="font-medium text-gray-900 dark:text-white">{paciente.nombre_completo}</div>
+								<div className="text-sm text-gray-500 dark:text-gray-400">{paciente.documento}</div>
+							</button>
+						))
+					) : !loading ? (
+						<div className="p-4 text-center">
+							<div className="text-gray-500 dark:text-gray-400 mb-3">No se encontraron pacientes localmente</div>
+							<button
+								type="button"
+								onClick={handleBuscarExterno}
+								className="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors"
+							>
+								<Search className="w-4 h-4 mr-2" />
+								Buscar desde servicios externos
+							</button>
+						</div>
+					) : null}
 				</div>
 			)}
 		</div>

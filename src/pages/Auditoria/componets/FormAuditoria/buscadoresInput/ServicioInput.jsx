@@ -72,7 +72,7 @@ function ServicioInput({ form, setForm }) {
 		}
 	};
 
-	// Cerrar dropdown al hacer click fuera
+	// Click fuera cierra dropdown
 	useEffect(() => {
 		const handleClickOutside = (event) => {
 			if (containerRef.current && !containerRef.current.contains(event.target)) {
@@ -83,10 +83,19 @@ function ServicioInput({ form, setForm }) {
 		return () => document.removeEventListener("mousedown", handleClickOutside);
 	}, []);
 
-
 	useEffect(() => {
 		return () => clearTimeout(debounceTimeout.current);
 	}, []);
+
+	// Limpiar el componente si el form state se vacía externamente (ej: al enviar)
+	useEffect(() => {
+		if (!form.servicio_auditado) {
+			setQuery("");
+			setSelectedService(null);
+			setResultados([]);
+			setShowDropdown(false);
+		}
+	}, [form.servicio_auditado]);
 
 	return (
 		<div className="relative mb-4" ref={containerRef}>

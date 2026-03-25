@@ -5,4 +5,6 @@ export const PACIENTE = {
 	OBTENER: `${API_BASE}/pacientes/`,
 	OBTENER_POR_NOMBRE_CEDULA: `${API_BASE}/pacientes/filtro`,
 	CREAR: `${API_BASE}/pacientes`,
+	OBTENER_POR_NOMBRE_KUBAPP: `${API_BASE}/pacientes/filtro-kubapp`,
 };
+

@@ -116,7 +116,8 @@ function FormAuditoria() {
 				showConfirmButton: false
 			});
 
-			setForm({
+			setForm(prev => ({
+				...prev,
 				fecha_auditoria: "",
 				fecha_atencion: "",
 				servicio_auditado: "",
@@ -127,8 +128,9 @@ function FormAuditoria() {
 				total_criterios: 0,
 				porcentaje_cumplimiento: 0,
 				cies: [],
-				respuestas: []
-			});
+				respuestas: [],
+				formulario_auditoria_id: "",
+			}));
 
 		} catch (error) {
 			console.error("🚨 Error creando auditoría:", error);

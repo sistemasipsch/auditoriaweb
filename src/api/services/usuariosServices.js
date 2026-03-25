@@ -52,5 +52,19 @@ export class UsuariosServices {
 		}
 	}
 
+	async actualizarPerfil(form) {
+		const res = await axios.put(USUARIOS.ACTUALIZAR_PERFIL, form, {
+			headers: this.token ? { Authorization: `Bearer ${this.token}` } : {},
+		});
+		return res.data;
+	}
+
+	async cambiarContrasenaPerfil(form) {
+		const res = await axios.patch(USUARIOS.CAMBIAR_CONTRASENA_PERFIL, form, {
+			headers: this.token ? { Authorization: `Bearer ${this.token}` } : {},
+		});
+		return res.data;
+	}
+
 
 }

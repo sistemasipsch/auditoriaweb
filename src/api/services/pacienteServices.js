@@ -44,13 +44,14 @@ export class PacienteService {
 	}
 
 	static async buscarPorCedulaONombre(texto) {
-		const res = await axios.get(`${PACIENTE.OBTENER_POR_NOMBRE_CEDULA}/${texto}`, {
-			headers: this.token ? { Authorization: `Bearer ${this.token}` } : {},
-		});
-
+		const res = await axios.get(`${PACIENTE.OBTENER_POR_NOMBRE_CEDULA}/${texto}`);
 		return res.data.data ? [res.data.data] : [];
 	}
 
+	static async buscarPacientesPorNombreKubapp(texto) {
+		const res = await axios.get(`${PACIENTE.OBTENER_POR_NOMBRE_KUBAPP}/${texto}`);
+		return res.data.data ? [res.data.data] : [];
+	}
 
 
 }

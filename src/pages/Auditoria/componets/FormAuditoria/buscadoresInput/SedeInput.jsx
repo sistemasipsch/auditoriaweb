@@ -81,6 +81,16 @@ function SedeInput({ form, setForm }) {
 		return () => clearTimeout(debounceTimeout.current);
 	}, []);
 
+	// Limpiar el componente si el form state se vacía externamente (ej: al enviar)
+	useEffect(() => {
+		if (!form.sede_id) {
+			setQuery("");
+			setSelectedSede(null);
+			setResultados([]);
+			setShowDropdown(false);
+		}
+	}, [form.sede_id]);
+
 	return (
 		<div className="relative mb-4" ref={containerRef}>
 			<label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">

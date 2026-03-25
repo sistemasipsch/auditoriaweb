@@ -15,7 +15,15 @@ function NotificacionesSettings() {
         const data = await service.obtenerConfigNotificacion();
 
         if (data?.notificaciones) {
-          setNotificaciones(data.notificaciones);
+          let notif = data.notificaciones;
+          if (typeof notif === 'string') {
+            try {
+              notif = JSON.parse(notif);
+            } catch (e) {
+              console.error("Error parsing notification string", e);
+            }
+          }
+          setNotificaciones(notif);
         }
 
       } catch (err) {
@@ -27,10 +35,9 @@ function NotificacionesSettings() {
   }, [token]);
 
 
-
   useEffect(() => {
-
-    if (!token) return;
+    // Evitar guardar si no hay token o si las notificaciones aun no cargaron (son null)
+    if (!token || !notificaciones) return;
 
     const guardar = async () => {
       try {
@@ -159,3 +166,4 @@ function NotificacionesSettings() {
 }
 
 export default NotificacionesSettings;
+// 1214088753

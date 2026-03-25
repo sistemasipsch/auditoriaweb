@@ -76,6 +76,11 @@ export function AuthProvider({ children }) {
 		}
 	};
 
+	const updateUser = (userData) => {
+		setUser(userData);
+		localStorage.setItem("user", JSON.stringify(userData));
+	};
+
 
 
 	// ---------- INACTIVIDAD ----------
@@ -133,7 +138,8 @@ export function AuthProvider({ children }) {
 				login,
 				logout,
 				loading,
-				refreshSettings
+				refreshSettings,
+				updateUser
 			}}
 		>
 			{children}

@@ -44,6 +44,7 @@ const PAGES_ROUTES = {
 
   CONFIGURACION: {
     ROOT: `${DASHBOARD}/configuracion`,
+    MI_PERFIL: `${DASHBOARD}/configuracion/mi-perfil`,
   },
 
   SEDES: {
